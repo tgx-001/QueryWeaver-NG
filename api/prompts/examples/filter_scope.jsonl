@@ -1,0 +1,1 @@
+{"example_id":"boolean-scope-001","category":"boolean_scope","trigger_terms":["or","and","either","both"],"question":"Find active customers in region A or B who joined this year.","guidance":"Parenthesize OR branches before applying an AND condition.","schema":"customers(customer_id, region, status, joined_at)","output":"Keep the time predicate in scope for both alternatives."}

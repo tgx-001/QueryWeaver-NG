@@ -1,0 +1,1 @@
+{"example_id":"join-path-001","category":"join_path","trigger_terms":["join","customer","order","related"],"question":"Count customers with a paid order.","guidance":"Use the shortest relationship-supported join and preserve entity grain.","schema":"customers(customer_id) -> orders(order_id, customer_id, status)","output":"JOIN orders on the declared customer_id relationship."}

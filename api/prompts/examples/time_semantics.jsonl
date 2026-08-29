@@ -1,0 +1,1 @@
+{"example_id":"time-scope-001","category":"time_scope","trigger_terms":["year","date","during","period"],"question":"Compare paid orders in a reporting period.","guidance":"Apply the period predicate at every contributing query layer.","schema":"orders(order_id, paid_at, customer_id)","output":"Filter the population-defining subquery as well as the outer query when required."}

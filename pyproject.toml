@@ -1,0 +1,106 @@
+[project]
+name = "queryweaver-ng"
+version = "0.1.0"
+description = "Text2SQL multi-agent system with Neo4j graph + Chroma vector storage and dynamic re-planning"
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+requires-python = ">=3.12"
+keywords = ["text2sql", "sql", "nlp", "llm", "neo4j", "chroma", "graphiti"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Database",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "litellm>=1.83.0",
+    "neo4j>=5.20.0",
+    "chromadb>=0.4.24",
+    "psycopg2-binary~=2.9.12",
+    "pymysql~=1.2.0",
+    "jsonschema~=4.26.0",
+    "tqdm>=4.67.3,<4.69.0",
+    "pydantic>=2.0",
+    "python-dotenv~=1.2.2",
+    "sqlglot>=30.12.0",
+]
+
+[project.optional-dependencies]
+# 记忆依赖：启用基于 graphiti 的对话记忆（Neo4j 后端）。
+memory = [
+    "openai>=2.41.0",
+    "graphiti-core>=0.29.1",
+]
+
+# 服务端依赖（FastAPI、认证等）
+server = [
+    "fastapi>=0.136.1,<0.140.0",
+    "uvicorn>=0.46,<0.52",
+    "authlib~=1.7.0",
+    "itsdangerous~=2.2.0",
+    "python-multipart~=0.0.32",
+    "jinja2~=3.1.4",
+    "pypdf>=6.12.0,<7.0",
+    "python-docx>=1.2.0,<2.0",
+    "openpyxl>=3.1.5,<4.0",
+    "graphiti-core>=0.29.1",
+    "snowflake-connector-python~=4.6.0",
+    "aiohttp>=3.14.0",
+]
+
+dev = [
+    "pytest>=9.0.3,<9.2.0",
+    "pytest-asyncio~=1.4.0",
+    "pylint~=4.0.3",
+]
+
+all = [
+    "queryweaver-ng[server]",
+    "queryweaver-ng[dev]",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["api", "queryweaver_ng"]
+
+[tool.uv]
+package = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "--verbose --tb=short --strict-markers --disable-warnings"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests",
+    "slow: Tests that take a long time to run",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
+
+[tool.pylint.main]
+max-line-length = 120
+ignore-patterns = ["test_.*\\.py", "conftest\\.py"]
+
+[tool.pylint.messages_control]
+disable = [
+    "C0114",
+    "C0115",
+    "C0116",
+    "R0903",
+]
+
+[tool.pylint.format]
+max-line-length = 120

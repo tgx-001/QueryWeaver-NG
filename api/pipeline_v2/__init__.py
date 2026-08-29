@@ -1,0 +1,101 @@
+"""P1-1A Pipeline V2 contracts that are safe to import independently."""
+
+from .events import (
+    BufferedPipelineEventSink,
+    LegacyStreamEventAdapter,
+    NoOpPipelineEventSink,
+    PipelineEvent,
+    PipelineEventSequence,
+    SequenceAllocator,
+    sanitize_event_payload,
+)
+from .delivery import (
+    BufferedDeliveryEventSink,
+    DeliveryEvent,
+    DeliveryEventSequence,
+    DeliveryEventSink,
+    NoOpDeliveryEventSink,
+    QueueDeliveryEventSink,
+)
+from .contracts import LifecycleHook, PipelineEventSink, PipelineStage
+from .hooks import CompositeLifecycleHook, HookManager
+from .models import (
+    DatabaseContext,
+    PipelineError,
+    PipelineOutput,
+    QueryInput,
+    RetrievedContext,
+    ReplanningState,
+    SqlCandidate,
+    StageResult,
+    StageStatus,
+    TableContext,
+)
+from .orchestrator import PipelineOrchestrator, PipelineRunResult
+from .defaults import DefaultPipelineSettings, build_default_stages
+from .facade import PipelineV2Facade, run_pipeline_v2
+from .state import PipelineState
+from .stages import (
+    AnalysisAndReplanStage,
+    ContextFanoutStage,
+    DatabaseContextStage,
+    MemoryContextStage,
+    RelevancyStage,
+    SchemaMetricRetrievalStage,
+    SqlGovernanceStage,
+    SqlExecutionAndHealingStage,
+    ResponseAndPersistenceStage,
+    SemanticContextStage,
+    SemanticRepairStage,
+    SemanticValidationStage,
+)
+
+__all__ = [
+    "BufferedPipelineEventSink",
+    "BufferedDeliveryEventSink",
+    "CompositeLifecycleHook",
+    "DatabaseContext",
+    "DatabaseContextStage",
+    "AnalysisAndReplanStage",
+    "ContextFanoutStage",
+    "DeliveryEvent",
+    "DeliveryEventSequence",
+    "DeliveryEventSink",
+    "LegacyStreamEventAdapter",
+    "LifecycleHook",
+    "NoOpPipelineEventSink",
+    "NoOpDeliveryEventSink",
+    "PipelineError",
+    "PipelineOutput",
+    "PipelineEvent",
+    "PipelineEventSequence",
+    "PipelineEventSink",
+    "PipelineOrchestrator",
+    "PipelineRunResult",
+    "PipelineV2Facade",
+    "PipelineState",
+    "PipelineStage",
+    "QueryInput",
+    "QueueDeliveryEventSink",
+    "RetrievedContext",
+    "ReplanningState",
+    "SequenceAllocator",
+    "SqlCandidate",
+    "StageResult",
+    "StageStatus",
+    "RelevancyStage",
+    "SchemaMetricRetrievalStage",
+    "SqlGovernanceStage",
+    "SqlExecutionAndHealingStage",
+    "ResponseAndPersistenceStage",
+    "SemanticContextStage",
+    "SemanticRepairStage",
+    "SemanticValidationStage",
+    "MemoryContextStage",
+    "TableContext",
+    "DefaultPipelineSettings",
+    "build_default_stages",
+    "run_pipeline_v2",
+    "HookManager",
+    "sanitize_event_payload",
+]
